@@ -34,7 +34,7 @@ namespace ValidateCell_MVVM {
                 return;
             var cellValue = (double)args.OldValue;
             var discount = 100 - Convert.ToDouble(args.NewValue) / cellValue * 100;
-            if(discount > 0 && discount <= 30)
+            if(discount >= 0 && discount <= 30)
                 return;
 
             var error = discount < 0

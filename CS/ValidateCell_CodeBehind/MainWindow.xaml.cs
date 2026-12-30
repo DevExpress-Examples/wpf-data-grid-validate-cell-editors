@@ -30,7 +30,7 @@ namespace ValidateCell_CodeBehind {
                 return;
             var cellValue = (double)e.CellValue;
             var discount = 100 - Convert.ToDouble(e.Value) / cellValue * 100;
-            if(discount > 0 && discount <= 30)
+            if(discount >= 0 && discount <= 30)
                 return;
 
             e.IsValid = false;
