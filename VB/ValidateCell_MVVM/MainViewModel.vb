@@ -41,7 +41,7 @@ Namespace ValidateCell_MVVM
             If Not Equals(args.FieldName, NameOf(Product.UnitPrice)) OrElse Not CType(args.Item, Product).Discontinued Then Return
             Dim cellValue = CDbl(args.OldValue)
             Dim discount = 100 - Convert.ToDouble(args.NewValue) / cellValue * 100
-            If discount > 0 AndAlso discount <= 30 Then Return
+            If discount >= 0 AndAlso discount <= 30 Then Return
             Dim [error] = If(discount < 0, $"The price cannot be greater than {cellValue}", $"The discount cannot be greater than 30% ({cellValue * 0.7}). Please correct the price.")
             args.Result = New ValidationErrorInfo([error], ValidationErrorType.Critical)
         End Sub

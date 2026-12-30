@@ -37,7 +37,7 @@ Namespace ValidateCell_CodeBehind
             If Not Equals(e.Column.FieldName, NameOf(Product.UnitPrice)) OrElse Not CType(e.Row, Product).Discontinued Then Return
             Dim cellValue = CDbl(e.CellValue)
             Dim discount = 100 - Convert.ToDouble(e.Value) / cellValue * 100
-            If discount > 0 AndAlso discount <= 30 Then Return
+            If discount >= 0 AndAlso discount <= 30 Then Return
             e.IsValid = False
             e.ErrorType = DevExpress.XtraEditors.DXErrorProvider.ErrorType.Critical
             e.ErrorContent = If(discount < 0, $"The price cannot be greater than {cellValue}", $"The discount cannot be greater than 30% ({cellValue * 0.7}). Please correct the price.")
